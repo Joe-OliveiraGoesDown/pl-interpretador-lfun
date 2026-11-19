@@ -1,0 +1,33 @@
+-- ============================================================
+-- A_expressoes.lf  —  Expressões aritméticas e booleanas
+-- Processamento de Linguagens · ESI · IPCA · 2025/2026
+-- ============================================================
+
+-- A. Expressões aritméticas
+3 + 4;
+-- resultado: 7 tipo: Int
+
+10 - 2 * 3;
+-- resultado: 4 tipo: Int
+
+(8 + 2) * 5;
+-- resultado: 50 tipo: Int
+
+-- A. Expressões booleanas
+3 < 5;
+-- resultado: true tipo: Bool
+
+10 == 7;
+-- resultado: false tipo: Bool
+
+(4 + 1) == 5;
+-- resultado: true tipo: Bool
+
+not true;
+-- resultado: false tipo: Bool
+
+true && false;
+-- resultado: false tipo: Bool
+
+true || false;
+-- resultado: true tipo: Bool

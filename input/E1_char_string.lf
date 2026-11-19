@@ -1,0 +1,74 @@
+-- ============================================================
+-- E1_char_string.lf  —  Extensão: tipos Char e String
+-- Processamento de Linguagens · ESI · IPCA · 2025/2026
+-- ============================================================
+
+-- E1.1 Literais de Char
+let inicial : Char = 'A';
+let separador : Char = '-';
+inicial;
+-- resultado: 'A' tipo: Char
+
+-- E1.2 Literais de String
+let saudacao : String = "ola mundo";
+let nome : String = "LFun";
+saudacao;
+-- resultado: "ola mundo" tipo: String
+
+-- E1.3 Concatenação com ++
+let msg : String = "Linguagem: " ++ nome;
+msg;
+-- resultado: "Linguagem: LFun" tipo: String
+
+let com_inicial : String = inicial ++ " Silva";
+com_inicial;
+-- resultado: "A Silva" tipo: String
+
+let com_ponto : String = "fim" ++ '.';
+com_ponto;
+-- resultado: "fim." tipo: String
+
+let juntos : String = 'o' ++ 'k';
+juntos;
+-- resultado: "ok" tipo: String
+
+let frase : String = "Processamento" ++ " de " ++ "Linguagens";
+frase;
+-- resultado: "Processamento de Linguagens" tipo: String
+
+-- E1.4 Comparação de Char e String
+let mesmoCar : Bool = inicial == 'A';
+mesmoCar;
+-- resultado: true tipo: Bool
+
+let diferente : Bool = saudacao != "adeus";
+diferente;
+-- resultado: true tipo: Bool
+
+-- E1.5 Funções com Char — when com padrões de caractere
+fun maiusculaOuMinuscula : Char -> String;
+let maiusculaOuMinuscula c =
+  when c is
+    'A', 'E', 'I', 'O', 'U' -> "vogal maiuscula";
+    'a', 'e', 'i', 'o', 'u' -> "vogal minuscula";
+    _                        -> "consoante";
+  end;
+
+maiusculaOuMinuscula('A');
+-- resultado: "vogal maiuscula" tipo: String
+
+maiusculaOuMinuscula('e');
+-- resultado: "vogal minuscula" tipo: String
+
+maiusculaOuMinuscula('b');
+-- resultado: "consoante" tipo: String
+
+-- E1.6 Função com String
+fun saudar : String -> String;
+let saudar s = "Ola, " ++ s ++ "!";
+
+saudar("mundo");
+-- resultado: "Ola, mundo!" tipo: String
+
+saudar("IPCA");
+-- resultado: "Ola, IPCA!" tipo: String

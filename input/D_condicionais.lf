@@ -1,0 +1,57 @@
+-- ============================================================
+-- D_condicionais.lf  —  Condicional if-then-else e when
+-- Processamento de Linguagens · ESI · IPCA · 2025/2026
+-- ============================================================
+
+-- D. Condicional if-then-else
+fun absoluto : Int -> Int;
+let absoluto n = if n < 0 then 0 - n else n;
+absoluto(-5);
+-- resultado: 5 tipo: Int
+
+absoluto(8);
+-- resultado: 8 tipo: Int
+
+-- D. Seleção de casos: when (com inteiros)
+fun eZero : Int -> Bool;
+let eZero n =
+  when (n) is
+    0 -> true;
+    _ -> false;
+  end;
+eZero(0);
+-- resultado: true tipo: Bool
+
+eZero(3);
+-- resultado: false tipo: Bool
+
+-- D. Seleção com múltiplos padrões por caso
+fun avalia : Int -> Bool;
+let avalia x =
+  when (x) is
+    -1,
+    1  -> true;
+    0  -> false;
+    _  -> true;
+  end;
+avalia(-1);
+-- resultado: true tipo: Bool
+
+avalia(0);
+-- resultado: false tipo: Bool
+
+avalia(2);
+-- resultado: true tipo: Bool
+
+-- D. Seleção de casos: when (com booleanos)
+fun boolToInt : Bool -> Int;
+let boolToInt b =
+  when b is
+    true  -> 1;
+    false -> 0;
+  end;
+boolToInt(true);
+-- resultado: 1 tipo: Int
+
+boolToInt(false);
+-- resultado: 0 tipo: Int

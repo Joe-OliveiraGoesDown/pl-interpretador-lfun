@@ -1,0 +1,84 @@
+-- ============================================================
+-- E2_recursivas.lf  —  Extensão: funções recursivas
+-- Processamento de Linguagens · ESI · IPCA · 2025/2026
+--
+-- A chave para a recursão é a avaliação LAZY do if-then-else:
+-- apenas o ramo selecionado pela condição é avaliado,
+-- evitando recursão infinita no ramo que não se aplica.
+-- ============================================================
+
+-- E2.1 Fatorial
+fun fat : Int -> Int;
+let fat n = if n <= 0 then 1 else n * fat(n - 1);
+
+fat(0);
+-- resultado: 1 tipo: Int
+
+fat(1);
+-- resultado: 1 tipo: Int
+
+fat(5);
+-- resultado: 120 tipo: Int
+
+fat(10);
+-- resultado: 3628800 tipo: Int
+
+-- E2.2 Fibonacci (recursão em árvore: duas chamadas por nível)
+fun fib : Int -> Int;
+let fib n = if n <= 0 then 0
+            else if n == 1 then 1
+            else fib(n - 1) + fib(n - 2);
+
+fib(0);
+-- resultado: 0 tipo: Int
+
+fib(1);
+-- resultado: 1 tipo: Int
+
+fib(7);
+-- resultado: 13 tipo: Int
+
+fib(10);
+-- resultado: 55 tipo: Int
+
+-- E2.3 Potência de 2 (usando when como caso base)
+fun expBase2 : Int -> Int;
+let expBase2 n =
+  when n is
+    0 -> 1;
+    _ -> 2 * expBase2(n - 1);
+  end;
+
+expBase2(0);
+-- resultado: 1 tipo: Int
+
+expBase2(3);
+-- resultado: 8 tipo: Int
+
+expBase2(8);
+-- resultado: 256 tipo: Int
+
+-- E2.4 Soma dos primeiros n inteiros
+fun somaAte : Int -> Int;
+let somaAte n = if n <= 0 then 0 else n + somaAte(n - 1);
+
+somaAte(5);
+-- resultado: 15 tipo: Int
+
+somaAte(10);
+-- resultado: 55 tipo: Int
+
+-- E2.5 Verificar se um número é par
+fun eParRec : Int -> Bool;
+let eParRec n = if n == 0 then true
+                else if n == 1 then false
+                else eParRec(n - 2);
+
+eParRec(0);
+-- resultado: true tipo: Bool
+
+eParRec(4);
+-- resultado: true tipo: Bool
+
+eParRec(7);
+-- resultado: false tipo: Bool

@@ -1,0 +1,25 @@
+-- ============================================================
+-- C_funcoes.lf  —  Definição e chamada de funções
+-- Processamento de Linguagens · ESI · IPCA · 2025/2026
+-- ============================================================
+
+-- C. Função simples: incremento
+fun inc : Int -> Int;
+let inc x = x + 1;
+inc(5);
+-- resultado: 6 tipo: Int
+
+-- C. Função: dobro
+fun dobro : Int -> Int;
+let dobro n = n * 2;
+dobro(7);
+-- resultado: 14 tipo: Int
+
+-- C. Função com retorno Bool
+fun ePositivo : Int -> Bool;
+let ePositivo n = n > 0;
+ePositivo(3);
+-- resultado: true tipo: Bool
+
+ePositivo(-2);
+-- resultado: false tipo: Bool
