@@ -60,7 +60,6 @@ A análise semântica foi reforçada depois da entrega:
 - **Erros léxicos e sintáticos:** são contados e, se existirem, o programa não é executado. Antes, a recuperação de erros chegava a executar partes de instruções inválidas e aparecia "Nó da AST desconhecido: None".
 - **Modo interativo:** sai sem erro com Ctrl-D. Os programas só com comentários são aceites. A AST só é mostrada com `--ast`.
 
-O relatório entregue tem 19 páginas; o enunciado definia um máximo de 10.
 
 ## Tecnologias
 
